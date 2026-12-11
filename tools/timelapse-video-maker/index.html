@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: Copyright (C) 2026 Mauker and the Bespok3d contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Nothing may be fetched or sent: the pictures stay on this computer. connect-src 'none' is the
+       promise the page makes, kept by the browser rather than by this page's code. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Layer Intervalometer: make the video</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="video-tool.css">
+  <script type="module" src="page.mjs"></script>
+</head>
+<body>
+  <header class="top">
+    <h1>Make the timelapse video</h1>
+    <p>Turns the pictures from a print into a video, here in your browser. Nothing is uploaded: the
+      pictures never leave this computer.</p>
+  </header>
+
+  <p class="notice" id="unsupported" hidden></p>
+
+  <main class="cards">
+    <section class="card" id="pictures-card">
+      <h2>1. The pictures</h2>
+      <p class="hint">Copy them off the camera's card (or the phone) into one folder first.</p>
+      <div class="drop" id="drop-zone">
+        <p>Drop the pictures or their folder here, or</p>
+        <div class="buttons">
+          <label class="btn">Choose pictures<input type="file" id="picture-files" multiple
+              accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp,.nef,.cr2,.cr3,.orf,.arw" hidden></label>
+          <label class="btn">Choose a folder<input type="file" id="picture-folder" webkitdirectory hidden></label>
+        </div>
+      </div>
+      <p class="sentence" id="pictures-summary" hidden></p>
+      <ul class="rows" id="set-aside" hidden></ul>
+    </section>
+
+    <section class="card" id="video-card" hidden>
+      <h2>2. The video</h2>
+      <div class="fields">
+        <label>Frames a second
+          <input type="number" id="frames-per-second" min="1" max="60" step="1" value="30"></label>
+        <label>Size
+          <select id="video-size">
+            <option value="1080p" selected>1080p (1920 wide)</option>
+            <option value="4K">4K (up to 3840 wide)</option>
+          </select></label>
+        <label>Hold the last picture for
+          <input type="number" id="end-hold-seconds" min="0" max="10" step="0.5" value="3"> s</label>
+      </div>
+      <p class="hint">The last picture is the finished print (the end frame, with the head parked).
+        Holding it lets the video end on the result.</p>
+      <p class="sentence" id="plan-sentence"></p>
+      <p class="notice" id="plan-problem" hidden></p>
+      <div class="buttons">
+        <button class="btn primary" id="make-video" type="button">Make the video</button>
+      </div>
+    </section>
+
+    <section class="card" id="making-card" hidden>
+      <h2>Making the video</h2>
+      <div class="progress"><span id="progress-bar"></span></div>
+      <p id="progress-line"></p>
+      <p class="hint">Keep this tab open. It takes about a minute for a few hundred pictures.</p>
+      <div class="buttons"><button class="btn" id="stop-making" type="button">Stop</button></div>
+    </section>
+
+    <section class="card" id="result-card" hidden>
+      <h2>3. Your video</h2>
+      <video id="result-video" controls playsinline></video>
+      <p class="sentence" id="result-sentence"></p>
+      <p class="notice" id="result-notes" hidden></p>
+      <div class="buttons">
+        <a class="btn primary" id="download-video" download="timelapse.mp4">Download the video</a>
+      </div>
+    </section>
+
+    <p class="notice" id="video-problem" hidden></p>
+  </main>
+
+  <footer class="hint">
+    <p>Made by <a href="https://github.com/Mauker1">Mauker</a>. Part of
+      <a href="https://github.com/Mauker1/Layer_Intervalometer">Layer Intervalometer</a>, free
+      software under the GNU AGPL 3.0 or later. Makes an H.264 MP4 with your browser's own encoder
+      (WebCodecs); checked in Chrome and Safari.</p>
+    <!-- Ko-fi's own button, kept beside the page so the page fetches nothing from another site. -->
+    <p><a href="https://ko-fi.com/A623L7G" target="_blank" rel="noopener"><img class="kofi"
+        src="kofi-button.svg" alt="Support me on Ko-fi"></a></p>
+  </footer>
+</body>
+</html>
